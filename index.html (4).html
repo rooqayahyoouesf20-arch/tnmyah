@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مبادرات المملكة البيئية | رحلة نحو السعودية الخضراء</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--bg:#071a14;--panel:#10281f;--panel2:#18372a;--green:#91b99a;--lime:#c2d9a2;--gold:#c9a86a;--cream:#f3efdf;--muted:#b7c8bb;--red:#e46b67;--ok:#6ebd83}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% 0%,#244b35 0,#0b2118 48%,#06130f 100%);color:var(--cream);font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0} .app{min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 4vw;border-bottom:1px solid #ffffff18;background:#06140f99;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.2px}.logo{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#d6c18c,#668d69);color:#10251a;font-size:20px}
+.top small{color:var(--muted)}.progress{height:3px;background:#ffffff18}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--lime));transition:width .5s}
+main{width:min(1100px,92vw);margin:28px auto 90px;flex:1;position:relative}.slide{display:none;animation:enter .65s cubic-bezier(.2,.8,.2,1)}.slide.active{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.kicker{color:var(--lime);font-size:.9rem;letter-spacing:1px}.title{font-size:clamp(2rem,5vw,4.2rem);line-height:1.2;margin:.35em 0;color:#f8f4e8}.subtitle{color:var(--muted);font-size:clamp(1rem,2vw,1.25rem);line-height:1.9}
+.hero{min-height:66vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;border:1px solid #d4c18a44;border-radius:30px;background:linear-gradient(120deg,#0a2019dd,#122e20aa),radial-gradient(circle at 75% 30%,#648e4c88,transparent 30%),linear-gradient(145deg,#8e744b,#153a2a 55%,#071b14);padding:42px}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #d4c18a55;border-radius:50%;width:420px;height:420px;animation:spin 35s linear infinite}.hero:after{width:570px;height:570px;animation-direction:reverse;border-style:dashed}
+@keyframes spin{to{transform:rotate(360deg)}}.heroContent{position:relative;z-index:1}.hero .title{font-size:clamp(2.7rem,7vw,5.6rem);text-shadow:0 8px 35px #0008}.heroTag{display:inline-block;padding:8px 18px;border:1px solid #d5c28c77;border-radius:30px;color:var(--lime);margin-bottom:16px}
+.leaf{position:absolute;font-size:35px;opacity:.25;animation:float 7s ease-in-out infinite}.l1{top:12%;right:12%}.l2{bottom:12%;left:13%;animation-delay:2s}.l3{top:20%;left:20%;animation-delay:1s}
+@keyframes float{50%{transform:translateY(-20px) rotate(12deg)}}
+.contentGrid{display:grid;grid-template-columns:1fr;gap:24px;align-items:stretch}.panel{background:linear-gradient(145deg,#173629dd,#0d241bdd);border:1px solid #d4e3c41e;border-radius:24px;padding:clamp(20px,3vw,34px);box-shadow:0 20px 70px #0003}.panel h2{font-size:clamp(1.6rem,3vw,2.7rem);margin:8px 0 16px}.bodyText{font-size:1.12rem;line-height:2;color:#e7eadf}.bullets{display:grid;gap:12px;margin-top:18px}.bullet{display:flex;gap:12px;align-items:flex-start;color:#e5eadf;line-height:1.8}.dot{flex:0 0 10px;height:10px;border-radius:50%;background:var(--gold);margin-top:11px}.visual{border-radius:24px;min-height:300px;background:linear-gradient(145deg,#456c45,#142e24 65%,#0a1a14);position:relative;overflow:hidden;display:grid;place-items:center;border:1px solid #d4e3c422}.visual .big{font-size:clamp(5rem,13vw,10rem);filter:drop-shadow(0 12px 18px #0006)}.visual .caption{position:absolute;bottom:18px;right:20px;left:20px;text-align:center;color:#e9efdc;background:#071a14a8;padding:10px;border-radius:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{padding:18px 12px;text-align:center;background:#ffffff0a;border:1px solid #ffffff17;border-radius:18px}.stat b{display:block;font-size:clamp(1.5rem,3vw,2.4rem);color:var(--lime)}.stat span{font-size:.88rem;color:var(--muted)}
+.quote{font-size:clamp(1.3rem,3vw,2.2rem);line-height:1.8;color:var(--lime);text-align:center;padding:30px}
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:12px;padding:14px;background:#06140feF;border-top:1px solid #ffffff18;z-index:9;backdrop-filter:blur(14px)}
+.btn{padding:12px 22px;border-radius:14px;background:linear-gradient(135deg,#cbb47b,#8da879);color:#102319;font-weight:700;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{background:#ffffff12;color:var(--cream);border:1px solid #ffffff22}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.counter{color:var(--muted);align-self:center;min-width:95px;text-align:center;font-size:.9rem}
+.quizIntro{text-align:center;margin-bottom:24px}.quizGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.pick{min-height:120px;border-radius:20px;background:linear-gradient(145deg,#234a34,#10281d);border:1px solid #b8d4a044;color:var(--cream);font-size:2rem;transition:.25s}.pick:hover{transform:translateY(-5px);background:#315b3d}.pick small{display:block;font-size:.8rem;color:var(--muted)}
+.question{font-size:clamp(1.3rem,3vw,2rem);line-height:1.7;margin:15px 0 24px}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.answer{padding:16px;border-radius:15px;background:#ffffff0d;color:var(--cream);border:1px solid #ffffff20;text-align:right}.answer:hover{background:#ffffff18}.answer.correct{background:#27643c;color:white;border-color:#9cdbab}.answer.wrong{background:#792d2b;color:white;border-color:#f0a09b}
+.feedback{display:none;text-align:center;padding:20px;border-radius:18px;margin-top:18px;font-size:1.15rem}.feedback.show{display:block;animation:enter .3s}.feedback.good{background:#1c6038}.feedback.bad{background:#702b2a}
+.curtain{min-height:65vh;position:relative;overflow:hidden;border-radius:24px;background:radial-gradient(circle at 50% 40%,#294b35,#071a13 70%);display:grid;place-items:center;border:1px solid #c9a86a55}.curtainSide{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#173e2c,#24533a 18px,#153824 35px);box-shadow:0 0 35px #0009;transition:transform 2.2s cubic-bezier(.65,0,.35,1);z-index:2}.curtainSide.left{left:0;border-right:3px solid #bda16a}.curtainSide.right{right:0;border-left:3px solid #bda16a}.curtain.open .left{transform:translateX(-105%)}.curtain.open .right{transform:translateX(105%)}.credits{position:relative;z-index:1;text-align:center;padding:28px}.names{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:24px auto;max-width:650px}.name{background:#ffffff12;border:1px solid #c9a86a66;padding:13px;border-radius:14px;font-size:1.1rem;animation:enter .6s both}.name:nth-child(2n){animation-delay:.1s}
+.toast{position:fixed;inset:0;background:#153c25ed;z-index:30;display:none;place-items:center;text-align:center;font-size:clamp(2rem,7vw,5rem);font-weight:700;color:white}.toast.bad{background:#772d2ced}.toast.show{display:grid;animation:enter .2s}
+.source{font-size:.8rem;color:#a9b9ad;line-height:1.8;margin-top:22px;border-top:1px solid #ffffff16;padding-top:12px}.source a{color:var(--lime)}.pill{display:inline-block;border:1px solid #d5c28c55;border-radius:30px;padding:5px 12px;color:var(--lime);font-size:.82rem;margin:3px}
+@media(max-width:760px){.contentGrid{grid-template-columns:1fr}.visual{min-height:210px}.quizGrid{grid-template-columns:repeat(2,1fr)}.answers{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.top{padding:10px 4vw}.names{grid-template-columns:1fr 1fr}.nav{gap:7px}.btn{padding:10px 15px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">❧</div><div>رحلة نحو السعودية الخضراء<br><small>مشروع التنمية المستدامة · ثالث ثانوي</small></div></div></header>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<main id="slides"></main>
+<div class="nav"><button class="btn secondary" id="prev" onclick="move(-1)">السابق</button><span class="counter" id="counter">1 / 21</span><button class="btn" id="next" onclick="move(1)">التالي ←</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const slides = [
+{type:'hero',title:'مبادرات المملكة البيئية',sub:'نحو مستقبل مستدام في ظل رؤية السعودية 2030',tag:'مشروع التنمية المستدامة · ثالث ثانوي',icon:'🌱'},
+{title:'ما التنمية المستدامة؟',lead:'هي تنمية تلبي احتياجات الحاضر دون الإضرار بقدرة الأجيال القادمة على تلبية احتياجاتها.',points:['توازن بين حماية البيئة والتنمية الاقتصادية والرفاه الاجتماعي.','تعني استخدام الموارد الطبيعية بمسؤولية، لا استنزافها.','تبدأ من قرارات كبيرة في التخطيط والطاقة، وتمتد إلى عاداتنا اليومية.'],icon:'🌍',caption:'ثلاثة أبعاد مترابطة: البيئة، المجتمع، الاقتصاد'},
+{title:'لماذا تهتم المملكة بالبيئة؟',lead:'طبيعة المملكة المتنوعة ومواردها المحدودة تجعل حماية البيئة ضرورة للتنمية وجودة الحياة.',points:['التصحر وتدهور الأراضي يؤثران في الغطاء النباتي والتربة.','شح المياه يجعل ترشيد الاستهلاك وإعادة الاستخدام أمرًا مهمًا.','التلوث والانبعاثات والتغير المناخي تحديات تتطلب حلولًا طويلة المدى.'],icon:'🏜️',caption:'حلول محلية تتناسب مع طبيعة المملكة'},
+{title:'مبادرة السعودية الخضراء',lead:'أُطلقت المبادرة عام 2021 لتوحيد جهود المملكة في حماية البيئة وتسريع التحول نحو مستقبل أكثر استدامة.',points:['تجمع المبادرات البيئية تحت مظلة وطنية واحدة.','تركز على خفض الانبعاثات، والتشجير، وحماية الأراضي والبحار.','تسهم في تحقيق مستهدفات رؤية السعودية 2030.'],icon:'🇸🇦',caption:'مبادرة وطنية لحماية البيئة'},
+{title:'أهداف مبادرة السعودية الخضراء',lead:'تضع المبادرة مستهدفات طويلة المدى لخفض الانبعاثات وزيادة الغطاء النباتي وحماية الطبيعة.',points:['الوصول إلى الحياد الصفري للانبعاثات بحلول 2060، مع اتباع نهج الاقتصاد الدائري للكربون.','زراعة 10 مليارات شجرة داخل المملكة على المدى الطويل.','حماية 30% من المناطق البرية والبحرية بحلول عام 2030.'],icon:'🎯',caption:'مستهدفات معلنة وليست كلها إنجازات مكتملة',stats:[['10 مليارات','شجرة مستهدفة'],['30%','من المناطق البرية والبحرية'],['2060','الحياد الصفري المستهدف']]},
+{title:'التشجير ومكافحة التصحر',lead:'التشجير ليس مجرد زيادة عدد الأشجار؛ بل استعادة النظم البيئية المناسبة لكل منطقة.',points:['النباتات المحلية تتكيف غالبًا مع ظروف المناخ والتربة في موطنها.','الغطاء النباتي يساعد على تثبيت التربة والحد من التعرية وتحسين الموائل.','اختيار الأنواع ومصادر المياه بعناية يحمي الموارد ويزيد فرص نجاح التشجير.'],icon:'🌳',caption:'الأولوية لاستعادة الغطاء النباتي الملائم للمكان'},
+{title:'البرنامج الوطني للتشجير',lead:'يعمل البرنامج على توسيع الغطاء النباتي في أنحاء المملكة بالتعاون مع الجهات ذات العلاقة.',points:['يدعم تنسيق جهود التشجير واستعادة المواقع المتدهورة.','يراعي ملاءمة الأنواع النباتية للبيئات المحلية.','يمكن استخدام المياه المعالجة وفق الضوابط والمعايير المعتمدة لتخفيف الضغط على المياه العذبة.'],icon:'🌱',caption:'التشجير المستدام يبدأ بالتخطيط للموقع والماء والنوع النباتي'},
+{title:'مشروع الرياض الخضراء',lead:'أحد مشاريع الرياض الكبرى، ويهدف إلى زيادة نصيب الفرد والمدينة من المساحات الخضراء.',points:['يتضمن زراعة ملايين الأشجار في أنحاء العاصمة.','يشمل الحدائق والأحياء والطرق والمرافق العامة.','يساعد على تحسين المشهد الحضري وتشجيع المشي وجودة الحياة.'],icon:'🏙️',caption:'مدينة أكثر خضرة وجودة حياة'},
+{title:'حماية الحياة الفطرية والتنوع الأحيائي',lead:'التنوع الأحيائي هو تنوع الكائنات الحية والموائل التي تعيش فيها، وهو أساس توازن الأنظمة البيئية.',points:['المحميات الطبيعية توفر موائل آمنة للكائنات والنباتات.','حماية الأنواع المهددة تحافظ على التوازن الطبيعي.','الحد من الصيد الجائر والاتجار غير المشروع مسؤولية مشتركة.'],icon:'🦌',caption:'كل نوع يؤدي دورًا في شبكة الحياة'},
+{title:'حماية البيئة البحرية',lead:'السواحل والبحار السعودية موائل مهمة للكائنات البحرية وتحتاج إلى حماية مستمرة.',points:['الشعاب المرجانية موائل غنية بالتنوع الأحيائي.','أشجار المانجروف تساعد في حماية السواحل وتوفر حضانات لكائنات بحرية.','تقليل النفايات البلاستيكية والتلوث يحافظ على صحة البحار.'],icon:'🐠',caption:'البحر الصحي يدعم التنوع الأحيائي والمجتمعات الساحلية'},
+{title:'الطاقة المتجددة وتقليل الانبعاثات',lead:'تستثمر المملكة في مصادر الطاقة المتجددة، ومنها الطاقة الشمسية وطاقة الرياح، لتنويع مزيج الطاقة.',points:['الشمس والرياح مصادر متجددة لا تحتاج إلى حرق الوقود أثناء توليد الكهرباء.','رفع كفاءة الطاقة يقلل الهدر والطلب غير الضروري.','خفض الانبعاثات يتطلب حلولًا متعددة في الطاقة والنقل والصناعة.'],icon:'☀️',caption:'الشمس والرياح من مصادر الطاقة المتجددة'},
+{title:'إدارة النفايات وإعادة التدوير',lead:'الاقتصاد الدائري يحاول إبقاء المواد والمنتجات قيد الاستخدام لأطول فترة ممكنة وتقليل النفايات.',points:['قللي الاستهلاك أولًا، ثم أعيدي الاستخدام، ثم افرزي القابل للتدوير.','فرز الورق والبلاستيك والمعادن يساعد على استعادة المواد.','التخلص السليم من النفايات يحمي التربة والمياه والكائنات.'],icon:'♻️',caption:'قللي · أعيدي الاستخدام · أعيدي التدوير'},
+{title:'مبادرة الشرق الأوسط الأخضر',lead:'مبادرة إقليمية أعلن عنها لتعزيز التعاون في مواجهة التحديات البيئية في الشرق الأوسط.',points:['تدعم جهود التشجير واستعادة الأراضي والحد من تدهورها.','تعزز التعاون وتبادل الخبرات بين دول المنطقة.','تربط العمل البيئي بالتنمية والمرونة المناخية على المدى الطويل.'],icon:'🌐',caption:'التحديات البيئية عابرة للحدود وتحتاج إلى تعاون'},
+{title:'دور الفرد في تحقيق الاستدامة',lead:'المبادرات الكبرى مهمة، لكن السلوك اليومي لكل فرد يصنع فرقًا عندما يتحول إلى عادة.',points:['أغلقي الصنبور عند عدم الحاجة، وأبلغي عن التسربات.','استخدمي زجاجة قابلة لإعادة الاستخدام وقللي البلاستيك أحادي الاستخدام.','أطفئي الأجهزة غير المستخدمة، وافصلي النفايات حسب المتاح.'],icon:'💧',caption:'خطوات صغيرة تتكرر تصنع أثرًا كبيرًا'},
+{title:'مستقبل المملكة البيئي',lead:'يتشكل المستقبل البيئي عندما تتحول الأهداف إلى مشاريع، وتُقاس النتائج، ويشارك المجتمع في حمايتها.',points:['الاستدامة مسؤولية مشتركة بين الجهات والأفراد.','نجاح المبادرات يحتاج إلى متابعة وقياس أثر طويل المدى.','حماية البيئة استثمار في صحة المجتمع وجودة الحياة للأجيال القادمة.'],icon:'🌄',caption:'«البيئة أمانة نحافظ عليها للأجيال القادمة»',quote:true},
+{type:'quiz',mode:'pick',title:'اخترِي ورقة السؤال',sub:'اختاري رقمًا عشوائيًا… وستظهر لكِ بطاقة بسؤال من موضوع العرض.',questions:['اذكري هدفًا من أهداف مبادرة السعودية الخضراء.','لماذا تُعد النباتات المحلية خيارًا مهمًا في التشجير؟','ما المقصود بالطاقة المتجددة؟','ما النسبة المستهدفة لحماية المناطق البرية والبحرية بحلول 2030؟','اذكري فائدة واحدة لأشجار المانجروف.','ما أول خطوة في التسلسل الأفضل للتعامل مع النفايات؟']},
+{type:'quiz',mode:'tf',title:'صح أم خطأ؟',sub:'اقرئي العبارة ثم اختاري الإجابة الصحيحة.',questions:[['إعادة التدوير وحدها تكفي لحل مشكلة النفايات.','خطأ','الأفضل تقليل الاستهلاك وإعادة الاستخدام ثم التدوير.'],['تستهدف مبادرة السعودية الخضراء حماية 30% من المناطق البرية والبحرية بحلول 2030.','صح','هذا أحد مستهدفات المبادرة.'],['المانجروف موائل ساحلية يمكن أن تدعم الكائنات البحرية.','صح','توفر موائل وحضانات لكائنات بحرية وتساعد في حماية السواحل.'],['كل أنواع الأشجار مناسبة للزراعة في كل مناطق المملكة.','خطأ','يجب اختيار أنواع ملائمة للمناخ والتربة والمياه المحلية.']]},
+{type:'quiz',mode:'mc',title:'تحدي الخيارات الأربعة',sub:'اختاري الإجابة الأفضل، ثم شاهدي التفسير.',questions:[['أي مما يلي يعد مصدرًا للطاقة المتجددة؟',['الفحم','النفط','الشمس','الغاز الطبيعي'],2,'الشمس مصدر متجدد للطاقة.'],['ما الهدف الأساسي من المحميات الطبيعية؟',['زيادة النفايات','حماية الموائل والكائنات','زيادة الصيد','استهلاك المياه'],1,'المحميات تساعد على صون الموائل والتنوع الأحيائي.'],['ما التصرف الأفضل لتقليل النفايات؟',['استخدام المنتجات مرة واحدة','شراء ما لا نحتاجه','تقليل الاستهلاك وإعادة الاستخدام','رمي كل المواد معًا'],2,'تقليل الاستهلاك وإعادة الاستخدام يسبقان التدوير.'],['أي مشروع يهدف إلى زيادة المساحات الخضراء في العاصمة؟',['الرياض الخضراء','قطار الحرمين','نيوم فقط','برنامج جودة الحياة فقط'],0,'مشروع الرياض الخضراء من مشاريع الرياض الكبرى.']]},
+{type:'quiz',mode:'pick',title:'ماذا تعرفين عن بيئتنا؟',sub:'أسئلة عامة وخفيفة… اختاري بطاقة واختبري معلوماتك.',questions:['ما اسم الأشجار الساحلية التي تتحمل الملوحة وتوفر موائل بحرية؟','أي مورد طبيعي نحتاج إلى ترشيد استهلاكه في المنازل؟','ما اسم العملية التي تحول المواد المستعملة إلى مواد قابلة للاستخدام من جديد؟','اذكري مصدرًا طبيعيًا للطاقة يمكن الاستفادة منه في المملكة.','ما السلوك الأفضل عند زيارة منطقة طبيعية؟','لماذا لا نترك المخلفات على الشاطئ؟']},
+{type:'quiz',mode:'scenario',title:'التحدي البيئي النهائي',sub:'مواقف من الحياة اليومية… اختاري التصرف الأكثر استدامة.',questions:[['لاحظتِ صنبور ماء يتسرب في المدرسة، ماذا تفعلين؟',['أتجاهله','أبلغ المسؤولة ليتم إصلاحه','أتركه مفتوحًا','أستخدم ماء أكثر'],1,'الإبلاغ عن التسرب يساعد على منع هدر المياه.'],['عند شراء مشروب، أي خيار يقلل النفايات؟',['كوب أحادي الاستخدام كل مرة','زجاجة قابلة لإعادة الاستخدام','شراء عدة عبوات بلا حاجة','رمي العبوة في الطبيعة'],1,'إعادة الاستخدام تقلل النفايات الناتجة.'],['وجدتِ نفايات في حديقة عامة، ما التصرف الأفضل؟',['أتركها','أزيد عليها','أضعها في الحاوية المناسبة بأمان','أحرقها'],2,'التخلص السليم من النفايات يحمي المكان والكائنات.'],['تريدين زراعة شجرة في منطقتك، ما الخطوة الأهم أولًا؟',['اختيار أسرع شجرة نموًا فقط','اختيار نوع محلي ملائم والتأكد من توفر الماء','زراعة أي نوع دون تخطيط','الإكثار من الري بلا حاجة'],1,'اختيار النوع المناسب للموقع والمياه أساس نجاح الزراعة.']]},
+{type:'final',title:'صُنّاع الأثر الأخضر',names:['رقية المشامع','آية السيهاتي','زينب الباشا','ولاء المرشود','بتول مطر','نادين السبع','فاطمة الأمير']}
+];
+let current=0, quizState={};
+const root=document.getElementById('slides');
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+ root.innerHTML=slides.map((s,i)=>`<section class="slide ${i===current?'active':''}" data-i="${i}">${makeSlide(s,i)}</section>`).join('');
+ document.getElementById('counter').textContent=`${current+1} / ${slides.length}`;
+ document.getElementById('bar').style.width=((current+1)/slides.length*100)+'%';
+ document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===slides.length-1;
+ if(slides[current].type==='final') setTimeout(()=>{const c=document.querySelector('.curtain');if(c)c.classList.add('open')},500);
+}
+function makeSlide(s,i){
+ if(s.type==='hero')return `<div class="hero"><span class="leaf l1">🍃</span><span class="leaf l2">🌿</span><span class="leaf l3">✦</span><div class="heroContent"><span class="heroTag">${s.tag}</span><div class="title">${s.title}</div><div class="subtitle">${s.sub}</div><div style="font-size:4rem;margin-top:24px">🌱</div><div class="pill">رحلة · وعي · استدامة</div></div></div>`;
+ if(s.type==='quiz')return quizHTML(s,i);
+ if(s.type==='final')return `<div class="curtain"><div class="curtainSide left"></div><div class="curtainSide right"></div><div class="credits"><div class="kicker">ختام رحلتنا</div><h1 class="title">${s.title}</h1><div class="names">${s.names.map((n,j)=>`<div class="name" style="animation-delay:${j*.12}s">${n}</div>`).join('')}</div><div class="subtitle">معًا نصنع أثرًا أخضر لمستقبل أجمل</div></div></div>`;
+ return `<div class="kicker">المحور ${i-1<10?'0'+(i-1):i-1} · مبادرات المملكة البيئية</div><div class="contentGrid"><div class="panel"><h2>${s.title}</h2><div class="bodyText">${s.lead}</div><div class="bullets">${s.points.map(p=>`<div class="bullet"><span class="dot"></span><span>${p}</span></div>`).join('')}</div>${s.stats?`<div class="stats">${s.stats.map(a=>`<div class="stat"><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')}</div>`:''}${s.quote?`<div class="quote">${s.caption}</div>`:''}</div></div>${i===1?'<div class="source">مرجع تعريفي: الأمم المتحدة – أهداف التنمية المستدامة.</div>':''}${i>=3&&i<=13?'<div class="source">للتوثيق والتوسع: <a href="https://www.saudigreeninitiative.org/" target="_blank" rel="noopener">مبادرة السعودية الخضراء</a> · <a href="https://www.vision2030.gov.sa/" target="_blank" rel="noopener">رؤية السعودية 2030</a> · <a href="https://www.ncw.gov.sa/" target="_blank" rel="noopener">المركز الوطني لتنمية الحياة الفطرية</a> · <a href="https://ncv.gov.sa/" target="_blank" rel="noopener">المركز الوطني لتنمية الغطاء النباتي</a></div>':''}`;
+}
+function quizHTML(s,i){
+ let state=quizState[i]||{};
+ if(s.mode==='pick'){
+  return `<div class="panel"><div class="quizIntro"><div class="kicker">فقرة تفاعلية</div><h2 class="title" style="font-size:clamp(2rem,5vw,3rem)">${s.title}</h2><div class="subtitle">${s.sub}</div><div class="subtitle" style="font-size:.9rem;margin-top:8px">البطاقة التي تم فتحها ستتغير علامتها ولن يمكن فتحها مرة ثانية.</div></div><div class="quizGrid">${s.questions.map((q,j)=>{const opened=(state.opened||[]).includes(j);return `<button class="pick" ${opened?'disabled style="opacity:.48;border:1px solid #c9a86a;cursor:not-allowed"':''} onclick="revealPick(${i},${j})">${opened?'✓':'🍃'}<small>${opened?'تم فتحها':'بطاقة '+(j+1)}</small></button>`}).join('')}</div><div id="qarea">${state.html||''}</div></div>`;
+ }
+ const idx=state.idx??0, q=s.questions[idx%s.questions.length];
+ let question='',opts=[];
+ if(s.mode==='tf'){question=q[0];opts=['صح','خطأ']}
+ else {question=q[0];opts=q[1]}
+ return `<div class="panel"><div class="quizIntro"><div class="kicker">فقرة تفاعلية · سؤال ${idx+1} من ${s.questions.length}</div><h2 class="title" style="font-size:clamp(2rem,5vw,3rem)">${s.title}</h2><div class="subtitle">${s.sub}</div></div><div class="question">${question}</div><div class="answers">${opts.map((o,j)=>`<button class="answer" onclick="answer(${i},${j})">${o}</button>`).join('')}</div><div class="feedback ${state.feedback?'show':''} ${state.good?'good':'bad'}" id="feedback">${state.feedback||''}</div><div style="text-align:center;margin-top:18px"><button class="btn secondary" onclick="nextQuiz(${i})">السؤال التالي ←</button></div></div>`;
+}
+function revealPick(i,j){
+ const q=slides[i].questions[j];
+ const prev=quizState[i]||{};
+ const opened=prev.opened||[];
+ if(opened.includes(j)) return;
+ const hints = i===15
+ ? ['من أهدافها: خفض الانبعاثات، التشجير، وحماية 30% من المناطق البرية والبحرية بحلول 2030.','لأنها أكثر ملاءمة غالبًا للمناخ والتربة المحلية وقد تحتاج موارد أقل بعد استقرارها.','طاقة تأتي من مصادر تتجدد طبيعيًا مثل الشمس والرياح.','30%.','تساعد في حماية السواحل وتوفر موائل وحضانات لكائنات بحرية.','تقليل الاستهلاك، ثم إعادة الاستخدام، ثم التدوير.']
+ : ['أشجار المانجروف (القرم).','الماء.','إعادة التدوير.','مثل الطاقة الشمسية أو طاقة الرياح.','عدم إتلاف النباتات والحيوانات والالتزام بالمسارات والتعليمات.','لأنها تلوث البيئة البحرية وتضر بالكائنات والموائل.'];
+ quizState[i]={...prev,opened:[...opened,j],html:`<div class="panel" style="margin-top:20px"><div class="kicker">✓ تم فتح البطاقة رقم ${j+1}</div><div class="question">${q}</div><div class="subtitle" id="pickHint" style="display:none;margin-bottom:16px">إجابة مقترحة: ${hints[j]}</div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn secondary" onclick="document.getElementById('pickHint').style.display='block'">إظهار إجابة مقترحة</button><button class="btn" onclick="markPick(true)">✓ إجابة صحيحة</button><button class="btn secondary" onclick="markPick(false)">✕ إجابة غير صحيحة</button></div><div class="feedback" id="pickFeedback"></div></div>`};
+ render();
+}
+function markPick(good){
+ const f=document.getElementById('pickFeedback');if(!f)return;
+ f.className='feedback show '+(good?'good':'bad');f.textContent=good?'✓ إجابة صحيحة! أحسنتِ.':'✕ لا بأس، ننتقل للسؤال التالي.';
+ showToast(good?'✓ أحسنتِ!':'✕ حاولي مرة أخرى',!good);
+}
+function answer(i,j){
+ const s=slides[i],st=quizState[i]||{idx:0},q=s.questions[st.idx%s.questions.length];
+ let good=s.mode==='tf'?((j===0?'صح':'خطأ')===q[1]):j===q[2];
+ let explanation=s.mode==='tf'?q[2]:q[3];
+ quizState[i]={...st,feedback:(good?'✓ إجابة صحيحة! أحسنتِ. ':'✕ ليست الإجابة الصحيحة. ')+explanation,good};
+ render();showToast(good?'✓ أحسنتِ!':'✕ حاولي مرة أخرى',!good);
+}
+function nextQuiz(i){let st=quizState[i]||{idx:0};quizState[i]={idx:(st.idx||0)+1};render()}
+function showToast(txt,bad){const t=document.getElementById('toast');t.textContent=txt;t.className='toast show'+(bad?' bad':'');setTimeout(()=>t.className='toast',1150)}
+function move(d){if(current+d<0||current+d>=slides.length)return;current+=d;render();window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(1);if(e.key==='ArrowRight')move(-1)});
+render();
+</script>
+</body></html>
